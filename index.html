@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hostel Sports Week Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Sports Week Registration</h1>
+      <p class="subtitle">Hostel Residents • Mobile-first • Fast & Reliable</p>
+    </header>
+
+    <form id="registrationForm" novalidate>
+      <section class="card">
+        <h2 class="section-title">Participant Details</h2>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" name="fullName" type="text" minlength="3" required placeholder="e.g., Rahul Sharma" autocomplete="name">
+          <small id="nameError" class="field-error" aria-live="polite"></small>
+        </div>
+        <div class="form-group">
+          <label for="roomNumber">Room Number</label>
+          <input id="roomNumber" name="roomNumber" type="number" min="1" step="1" required placeholder="e.g., 204" inputmode="numeric">
+          <small id="roomError" class="field-error" aria-live="polite"></small>
+        </div>
+        <div class="form-group">
+          <label for="mobileNumber">Mobile Number</label>
+          <input id="mobileNumber" name="mobileNumber" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit number">
+          <small id="mobileError" class="field-error" aria-live="polite"></small>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Select Sports</h2>
+        <p class="help-text">You may choose multiple sports. At least one is required.</p>
+
+        <div class="sports-group">
+          <h3 class="group-title">Team Sports</h3>
+
+          <div class="sport-item" data-key="indoor-cricket">
+            <input type="checkbox" id="sport-indoor-cricket" class="sport-checkbox" data-name="Indoor Cricket" data-captain="true">
+            <label for="sport-indoor-cricket">
+              Indoor Cricket <span class="meta">(8–11 players)</span> <span class="badge">Captain Allowed</span>
+            </label>
+            <div id="roles-indoor-cricket" class="role-options hidden" aria-hidden="true">
+              <div class="role-choice">
+                <input type="radio" id="indoor-regular" name="role-indoor-cricket" value="regular">
+                <label for="indoor-regular">Regular Player – ₹15</label>
+              </div>
+              <div class="role-choice">
+                <input type="radio" id="indoor-captain" name="role-indoor-cricket" value="captain">
+                <label for="indoor-captain">Apply as Captain – ₹25</label>
+              </div>
+              <small class="role-hint">Applying as captain is an intent; final selection happens later.</small>
+            </div>
+          </div>
+
+          <div class="sport-item" data-key="box-cricket">
+            <input type="checkbox" id="sport-box-cricket" class="sport-checkbox" data-name="Box Cricket" data-captain="true">
+            <label for="sport-box-cricket">
+              Box Cricket <span class="meta">(8–11 players)</span> <span class="badge">Captain Allowed</span>
+            </label>
+            <div id="roles-box-cricket" class="role-options hidden" aria-hidden="true">
+              <div class="role-choice">
+                <input type="radio" id="box-regular" name="role-box-cricket" value="regular">
+                <label for="box-regular">Regular Player – ₹15</label>
+              </div>
+              <div class="role-choice">
+                <input type="radio" id="box-captain" name="role-box-cricket" value="captain">
+                <label for="box-captain">Apply as Captain – ₹25</label>
+              </div>
+              <small class="role-hint">Applying as captain is an intent; final selection happens later.</small>
+            </div>
+          </div>
+
+          <div class="sport-item" data-key="volleyball">
+            <input type="checkbox" id="sport-volleyball" class="sport-checkbox" data-name="Volleyball" data-captain="true">
+            <label for="sport-volleyball">
+              Volleyball <span class="meta">(6–9 players)</span> <span class="badge">Captain Allowed</span>
+            </label>
+            <div id="roles-volleyball" class="role-options hidden" aria-hidden="true">
+              <div class="role-choice">
+                <input type="radio" id="volley-regular" name="role-volleyball" value="regular">
+                <label for="volley-regular">Regular Player – ₹15</label>
+              </div>
+              <div class="role-choice">
+                <input type="radio" id="volley-captain" name="role-volleyball" value="captain">
+                <label for="volley-captain">Apply as Captain – ₹25</label>
+              </div>
+              <small class="role-hint">Applying as captain is an intent; final selection happens later.</small>
+            </div>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-tt-doubles" class="sport-checkbox" data-name="Table Tennis (Doubles)">
+            <label for="sport-tt-doubles">Table Tennis (Doubles) <span class="meta">(2 players)</span></label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-badminton-doubles" class="sport-checkbox" data-name="Badminton (Doubles)">
+            <label for="sport-badminton-doubles">Badminton (Doubles) <span class="meta">(2 players)</span></label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-carrom-doubles" class="sport-checkbox" data-name="Carrom (Doubles)">
+            <label for="sport-carrom-doubles">Carrom (Doubles) <span class="meta">(2 players)</span></label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-bgmi" class="sport-checkbox" data-name="BGMI (Duo)">
+            <label for="sport-bgmi">BGMI <span class="meta">(Duo – 2 players)</span></label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-free-fire" class="sport-checkbox" data-name="Free Fire (Duo)">
+            <label for="sport-free-fire">Free Fire <span class="meta">(Duo – 2 players)</span></label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-valorant" class="sport-checkbox" data-name="Valorant">
+            <label for="sport-valorant">Valorant <span class="meta">(5 players)</span></label>
+          </div>
+        </div>
+
+        <div class="sports-group">
+          <h3 class="group-title">Individual Sports</h3>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-tt-singles" class="sport-checkbox" data-name="Table Tennis (Singles)">
+            <label for="sport-tt-singles">Table Tennis (Singles)</label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-badminton-singles" class="sport-checkbox" data-name="Badminton (Singles)">
+            <label for="sport-badminton-singles">Badminton (Singles)</label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-carrom-singles" class="sport-checkbox" data-name="Carrom (Singles)">
+            <label for="sport-carrom-singles">Carrom (Singles)</label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-chess" class="sport-checkbox" data-name="Chess">
+            <label for="sport-chess">Chess</label>
+          </div>
+
+          <div class="sport-item">
+            <input type="checkbox" id="sport-mini-militia" class="sport-checkbox" data-name="Mini Militia">
+            <label for="sport-mini-militia">Mini Militia</label>
+          </div>
+        </div>
+        <small id="sportsError" class="field-error" aria-live="polite"></small>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Fees</h2>
+        <ul id="feeBreakdown" class="breakdown" aria-live="polite" aria-atomic="true"></ul>
+        <div class="total-row">
+          <label for="totalAmount" class="total-label">Total Amount</label>
+          <input id="totalAmount" type="text" class="total-input" value="₹0" readonly aria-readonly="true">
+        </div>
+        <p class="help-text">Fee is per sport: Regular ₹15, Captain ₹25 (only Indoor/Box Cricket, Volleyball).</p>
+      </section>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit" disabled>Submit Registration</button>
+        <p class="tiny-note">By submitting, you confirm the details are accurate.</p>
+      </div>
+
+      <div id="formStatus" class="status" aria-live="polite" aria-atomic="true"></div>
+    </form>
+
+    <footer class="page-footer">
+      <small>© Hostel Sports Week</small>
+    </footer>
+  </main>
+
+  <!-- Success Overlay -->
+  <div id="successOverlay" class="overlay hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="success-card">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 class="section-title">Registration Successful!</h2>
+      <p class="help-text">Thanks for registering. We’ll contact you with schedules.</p>
+
+      <ul id="successSports" class="breakdown" aria-live="polite" aria-atomic="true"></ul>
+      <div class="total-row">
+        <span class="total-label">Total Amount</span>
+        <input id="successTotal" class="total-input" readonly aria-readonly="true" value="₹0">
+      </div>
+
+      <div class="actions">
+        <button id="successClose" type="button">Done</button>
+        <!-- <button id="successReset" type="button" class="outline">Register Another</button> -->
+      </div>
+
+      <canvas id="confettiCanvas" class="confetti-canvas" width="1" height="1"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
